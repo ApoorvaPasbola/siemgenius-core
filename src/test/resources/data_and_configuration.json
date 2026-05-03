@@ -1,0 +1,127 @@
+{
+  "metadata": {
+    "totalObjectCount": 5,
+    "batchCount": 5,
+    "customizations": [
+      {
+        "path": "studentId",
+        "fixed": true,
+        "formula": "INDEX",
+        "arguments": {
+          "offset": 10.0
+        }
+      },
+      {
+        "path": "studentName",
+        "fixed": true,
+        "formula": "ENUM_UNIQUE",
+        "arguments": {
+          "list": [
+            "Kevin",
+            "Micheal",
+            "John",
+            "Arnold",
+            "Bruce"
+          ]
+        }
+      },
+      {
+        "path": "branch.name",
+        "fixed": true,
+        "formula": "ENUM",
+        "arguments": {
+          "list": [
+            "Computer Science",
+            "Electronics"
+          ]
+        }
+      },
+      {
+        "path": "country",
+        "fixed": true,
+        "formula": "GENAI",
+        "arguments": {
+          "promptKey": "countries",
+          "count" : 10
+        }
+      },
+      {
+        "path": "mood",
+        "fixed": false,
+        "formula": "ENUM",
+        "arguments": {
+          "list": [
+            "Terrible",
+            "Low",
+            "Alright",
+            "Happy",
+            "Great"
+          ]
+        }
+      },
+      {
+        "path": "residential",
+        "fixed": true,
+        "formula": "ENUM",
+        "arguments": {
+          "list": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "path": "age",
+        "fixed": true,
+        "formula": "RANGE",
+        "arguments": {
+          "range": [
+            20.0,
+            50.0
+          ]
+        }
+      },
+      {
+        "path": "last_updated",
+        "fixed": false,
+        "formula": "CURRENT_TIME",
+        "arguments": {
+          "latencySeconds": 60.0,
+          "format": "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"
+        }
+      },
+      {
+        "path": "married",
+        "fixed": false,
+        "formula": "BOOLEAN"
+      },
+      {
+        "path": "universalId",
+        "fixed": true,
+        "formula": "EXPRESSION",
+        "arguments": {
+          "expression": "'Global-' + studentName + '-' + T(java.lang.Math).round(studentId)"
+        }
+      }
+    ]
+  },
+  "sampleData": {
+    "studentId": 1,
+    "universalId": "Global-Kevin-1",
+    "city": "Pune",
+    "studentName": "Kevin",
+    "branch": {
+      "name": "Computer Science"
+    },
+    "mood": "Low",
+    "age": 23,
+    "residential" : false,
+    "country": "India",
+    "last_updated": "2020-07-31T07:01:21.000Z",
+    "married": false
+  },
+  "endpointConfiguration": {
+    "schedule": "10000",
+    "protocol": "kafka"
+  }
+}
